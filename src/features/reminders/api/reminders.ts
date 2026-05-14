@@ -10,6 +10,11 @@ export async function listReminders(): Promise<Reminder[]> {
   return response.data;
 }
 
+export async function getReminder(reminderId: string): Promise<Reminder> {
+  const response = await api.get<Reminder>(`/reminders/${reminderId}`);
+  return response.data;
+}
+
 export async function createReminder(
   payload: ReminderCreatePayload,
 ): Promise<Reminder> {

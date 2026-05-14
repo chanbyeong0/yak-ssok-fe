@@ -3,7 +3,10 @@ import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
-import { createReminder } from "@/features/reminders/api/reminders";
+import {
+  createReminder,
+  updateReminder,
+} from "@/features/reminders/api/reminders";
 import type { Medication, Reminder } from "@/features/reminders/types";
 
 import styles from "./ReminderForm.module.css";
@@ -23,6 +26,13 @@ interface ReminderFormProps {
   secondaryAction?: ReactNode;
   defaultMedications?: MedicationDraft[];
   defaultTimes?: string[];
+  defaultDaysOfWeek?: number[];
+  defaultMemo?: string;
+  /**
+   * If provided, the form submits an update against the matching reminder
+   * instead of creating a new one.
+   */
+  reminderId?: string;
 }
 
 function makeEmptyMedication(): MedicationDraft {
@@ -31,17 +41,26 @@ function makeEmptyMedication(): MedicationDraft {
 
 export function ReminderForm({
   onSuccess,
-  submitLabel = "복약 시간 저장하기",
+  submitLabel,
   secondaryAction,
   defaultMedications,
   defaultTimes = ["09:00"],
+  defaultDaysOfWeek,
+  defaultMemo = "",
+  reminderId,
 }: ReminderFormProps) {
+  const isEditMode = Boolean(reminderId);
+  const resolvedSubmitLabel =
+    submitLabel ?? (isEditMode ? "변경사항 저장하기" : "복약 시간 저장하기");
+
   const [medications, setMedications] = useState<MedicationDraft[]>(
     () => defaultMedications ?? [makeEmptyMedication()],
   );
   const [times, setTimes] = useState<string[]>(defaultTimes);
-  const [selectedDays, setSelectedDays] = useState<Set<number>>(new Set());
-  const [memo, setMemo] = useState("");
+  const [selectedDays, setSelectedDays] = useState<Set<number>>(
+    () => new Set(defaultDaysOfWeek ?? []),
+  );
+  const [memo, setMemo] = useState(defaultMemo);
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [timeError, setTimeError] = useState<string | null>(null);
@@ -131,14 +150,18 @@ export function ReminderForm({
       return;
     }
 
+    const payload = {
+      medications: cleanedMedications,
+      times: cleanedTimes,
+      days_of_week: Array.from(selectedDays).sort((a, b) => a - b),
+      memo: memo.trim() || null,
+    };
+
     setSubmitting(true);
     try {
-      const reminder = await createReminder({
-        medications: cleanedMedications,
-        times: cleanedTimes,
-        days_of_week: Array.from(selectedDays).sort((a, b) => a - b),
-        memo: memo.trim() || null,
-      });
+      const reminder = reminderId
+        ? await updateReminder(reminderId, payload)
+        : await createReminder(payload);
       onSuccess?.(reminder);
     } catch (error) {
       const message =
@@ -291,7 +314,7 @@ export function ReminderForm({
         isLoading={submitting}
         disabled={hasInvalidTime}
       >
-        {submitLabel}
+        {resolvedSubmitLabel}
       </Button>
 
       {secondaryAction}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import { Spinner } from "@/components/ui/Spinner";
 import {
@@ -77,13 +78,21 @@ export function ReminderList() {
             <span className={styles.name}>
               {reminder.medications.map((m) => m.name).join(" · ")}
             </span>
-            <button
-              type="button"
-              className={styles.deleteButton}
-              onClick={() => handleDelete(reminder.id)}
-            >
-              삭제
-            </button>
+            <div className={styles.actions}>
+              <Link
+                to={`/dashboard/reminders/${reminder.id}/edit`}
+                className={styles.editLink}
+              >
+                수정
+              </Link>
+              <button
+                type="button"
+                className={styles.deleteButton}
+                onClick={() => handleDelete(reminder.id)}
+              >
+                삭제
+              </button>
+            </div>
           </div>
           <ul className={styles.medicationList}>
             {reminder.medications.map((med) => (

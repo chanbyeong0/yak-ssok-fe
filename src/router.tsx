@@ -7,6 +7,7 @@ import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { OnboardingReminderPage } from "@/pages/OnboardingReminderPage";
+import { ReminderEditPage } from "@/pages/ReminderEditPage";
 import { ReminderNewPage } from "@/pages/ReminderNewPage";
 import { SignupPage } from "@/pages/SignupPage";
 
@@ -41,6 +42,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <DashboardPage /> },
       { path: "reminders/new", element: <ReminderNewPage /> },
+      { path: "reminders/:reminderId/edit", element: <ReminderEditPage /> },
     ],
   },
   {
