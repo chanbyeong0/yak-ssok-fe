@@ -1,0 +1,132 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  animation: yakssok-fade-up var(--dur-slow) var(--ease-out) both;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.medicationList,
+.timeList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.medicationRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.medicationName {
+  flex: 2 1 0;
+  min-width: 0;
+}
+
+.medicationDosage {
+  flex: 1 1 0;
+  min-width: 4rem;
+  max-width: 6.5rem;
+}
+
+.timeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.timeRow input {
+  flex: 1;
+}
+
+.rowRemove {
+  flex-shrink: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: var(--text-xs);
+  color: var(--color-mute);
+  border: 1px solid var(--color-line);
+  background: var(--surface-elevated);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.rowRemove:hover {
+  border-color: var(--color-mute-soft);
+  color: var(--color-ink);
+}
+
+.rowRemove:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.addButton {
+  width: fit-content;
+  font-size: var(--text-sm);
+  color: var(--color-accent-deep);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-1) 0;
+}
+
+.addButton:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.daysGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dayChip {
+  flex: 1 0 auto;
+  min-width: 2.5rem;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-mute);
+  background: var(--surface-elevated);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+  text-align: center;
+}
+
+.dayChip:hover {
+  border-color: var(--color-mute-soft);
+}
+
+.dayChipActive {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent-deep);
+}
+
+.daysHelper {
+  font-size: var(--text-xs);
+  color: var(--color-mute);
+  margin-top: var(--space-2);
+}
+
+.serverError {
+  font-size: var(--text-sm);
+  color: var(--color-coral-deep);
+  background: rgba(216, 57, 47, 0.08);
+  border: 1px solid rgba(216, 57, 47, 0.2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+}

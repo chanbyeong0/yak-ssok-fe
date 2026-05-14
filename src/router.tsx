@@ -6,6 +6,8 @@ import { DashboardPage } from "@/pages/DashboardPage";
 import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
+import { OnboardingReminderPage } from "@/pages/OnboardingReminderPage";
+import { ReminderNewPage } from "@/pages/ReminderNewPage";
 import { SignupPage } from "@/pages/SignupPage";
 
 export const router = createBrowserRouter([
@@ -22,13 +24,24 @@ export const router = createBrowserRouter([
     element: <SignupPage />,
   },
   {
+    path: "/onboarding/reminder",
+    element: (
+      <ProtectedRoute>
+        <OnboardingReminderPage />
+      </ProtectedRoute>
+    ),
+  },
+  {
     path: "/dashboard",
     element: (
       <ProtectedRoute>
         <AppShell />
       </ProtectedRoute>
     ),
-    children: [{ index: true, element: <DashboardPage /> }],
+    children: [
+      { index: true, element: <DashboardPage /> },
+      { path: "reminders/new", element: <ReminderNewPage /> },
+    ],
   },
   {
     path: "*",

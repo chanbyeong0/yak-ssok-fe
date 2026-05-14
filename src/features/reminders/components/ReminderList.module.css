@@ -1,0 +1,123 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-soft);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  word-break: keep-all;
+}
+
+.medicationList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.medicationItem {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  padding: 0.25rem 0;
+  border-bottom: 1px dashed var(--color-line);
+}
+
+.medicationItem:last-child {
+  border-bottom: none;
+}
+
+.medicationName {
+  font-weight: 500;
+}
+
+.medicationDosage {
+  font-size: var(--text-xs);
+  color: var(--color-mute);
+}
+
+.timesRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.timeChip {
+  font-size: var(--text-xs);
+  padding: 0.25rem 0.6rem;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+}
+
+.daysRow {
+  font-size: var(--text-xs);
+  color: var(--color-mute);
+  letter-spacing: 0.04em;
+}
+
+.memo {
+  font-size: var(--text-sm);
+  color: var(--color-mute);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.deleteButton {
+  font-size: var(--text-xs);
+  color: var(--color-mute);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.deleteButton:hover {
+  color: var(--color-coral-deep);
+  background: rgba(216, 57, 47, 0.06);
+}
+
+.empty {
+  font-size: var(--text-sm);
+  color: var(--color-mute);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.error {
+  font-size: var(--text-sm);
+  color: var(--color-coral-deep);
+  background: rgba(216, 57, 47, 0.08);
+  border: 1px solid rgba(216, 57, 47, 0.2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+}

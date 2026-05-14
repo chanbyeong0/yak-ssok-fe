@@ -1,0 +1,97 @@
+.root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(232, 246, 255, 0.85), transparent 42%),
+    radial-gradient(circle at 92% 96%, rgba(223, 241, 232, 0.85), transparent 52%),
+    var(--surface-base);
+}
+
+.frame {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.brandDot {
+  width: 0.55rem;
+  height: 0.55rem;
+  background: linear-gradient(135deg, var(--color-accent), #9ee2ff);
+  border-radius: 999px;
+  display: inline-block;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 4px rgba(85, 184, 255, 0.14);
+}
+
+.stepBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  width: fit-content;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(231, 223, 208, 0.72);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-2xs);
+  color: var(--color-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 7vw, 2.2rem);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.heading em {
+  font-style: normal;
+  color: var(--color-accent-deep);
+}
+
+.lede {
+  font-size: var(--text-sm);
+  color: var(--color-mute);
+  line-height: 1.7;
+  margin: 0;
+  word-break: keep-all;
+}
+
+.skip {
+  font-size: var(--text-sm);
+  color: var(--color-mute);
+  text-align: center;
+}
+
+.skip a {
+  color: var(--color-accent-deep);
+  font-weight: 500;
+  margin-left: var(--space-1);
+}
