@@ -1,0 +1,175 @@
+.root {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 86% 18%, rgba(184, 231, 255, 0.55), transparent 36%),
+    radial-gradient(circle at 8% 92%, rgba(223, 241, 232, 0.85), transparent 48%),
+    linear-gradient(135deg, var(--color-paper), var(--color-accent-soft));
+  color: var(--color-ink);
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+  isolation: isolate;
+  border: 1px solid rgba(231, 223, 208, 0.82);
+  box-shadow: var(--shadow-soft);
+  animation: yakssok-fade-up var(--dur-slow) var(--ease-out) both;
+}
+
+.kicker {
+  font-size: var(--text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-sage-deep);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 6vw, 1.9rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  max-width: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.title em {
+  font-style: normal;
+  color: var(--color-accent-deep);
+}
+
+.subtitle {
+  font-size: var(--text-sm);
+  color: var(--color-mute);
+  max-width: 48ch;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.actionButton {
+  width: 100%;
+  justify-content: center;
+}
+
+.voiceBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  width: fit-content;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(231, 223, 208, 0.72);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-2xs);
+  color: var(--color-mute);
+  box-shadow: var(--shadow-soft);
+}
+
+.pulse {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.secondaryAction {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(15, 14, 13, 0.18);
+}
+
+@media (min-width: 720px) {
+  .root {
+    border-radius: var(--radius-xl);
+    padding: clamp(var(--space-8), 4vw + 1rem, var(--space-16));
+    gap: var(--space-6);
+    box-shadow: var(--shadow-lifted);
+  }
+
+  .root::before {
+    content: "약";
+    position: absolute;
+    top: var(--space-8);
+    right: clamp(var(--space-6), 5vw, var(--space-16));
+    display: grid;
+    place-items: center;
+    width: clamp(4.5rem, 12vw, 8rem);
+    height: clamp(4.5rem, 12vw, 8rem);
+    border-radius: 42% 58% 52% 48%;
+    background: linear-gradient(135deg, var(--color-accent), #9ee2ff);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 600;
+    z-index: -1;
+    transform: rotate(8deg);
+    box-shadow: var(--shadow-accent);
+  }
+
+  .root::after {
+    content: "";
+    position: absolute;
+    right: clamp(var(--space-5), 4vw, var(--space-12));
+    bottom: var(--space-8);
+    width: clamp(6rem, 16vw, 11rem);
+    height: 2.5rem;
+    border-radius: var(--radius-pill);
+    background:
+      linear-gradient(90deg, var(--color-sage) 0 10%, transparent 10% 18%),
+      linear-gradient(90deg, var(--color-sage) 0 18%, transparent 18% 28%),
+      linear-gradient(90deg, var(--color-accent) 0 12%, transparent 12% 24%);
+    background-size: 1.15rem 100%, 1.7rem 100%, 2.1rem 100%;
+    opacity: 0.18;
+    z-index: -1;
+  }
+
+  .kicker {
+    font-size: var(--text-xs);
+  }
+
+  .title {
+    font-size: clamp(1.9rem, 5.8vw, 3rem);
+    line-height: 1.24;
+  }
+
+  .subtitle {
+    font-size: var(--text-base);
+    line-height: 1.75;
+  }
+
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .actionButton {
+    width: auto;
+  }
+
+  .voiceBadge {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0.4;
+  }
+}

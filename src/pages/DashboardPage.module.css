@@ -1,0 +1,40 @@
+.root {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-base);
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin-bottom: var(--space-3);
+}
+
+.emptyBody {
+  font-size: var(--text-sm);
+  color: var(--color-mute);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+@media (min-width: 960px) {
+  .root {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+  .hero {
+    grid-column: 1 / -1;
+  }
+  .sectionTitle {
+    font-size: var(--text-xs);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+    font-family: var(--font-body);
+    font-weight: 500;
+  }
+}

@@ -1,0 +1,121 @@
+.root {
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-cream);
+  --btn-border: transparent;
+  --btn-shadow: var(--shadow-soft);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  padding: 0.75rem 1.4rem;
+  box-shadow: var(--btn-shadow);
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.root:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lifted);
+}
+
+.root:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.root:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.primary {
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-cream);
+}
+
+.coral {
+  --btn-bg: var(--color-accent);
+  --btn-fg: #fff;
+  --btn-shadow: var(--shadow-accent);
+}
+
+.coral:hover:not(:disabled) {
+  background: var(--color-accent-deep);
+}
+
+.outline {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-ink);
+  --btn-border: var(--color-ink);
+  --btn-shadow: none;
+}
+
+.ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-ink);
+  --btn-border: transparent;
+  --btn-shadow: none;
+}
+
+.ghost:hover:not(:disabled) {
+  background: rgba(15, 14, 13, 0.06);
+}
+
+.sm {
+  font-size: var(--text-sm);
+  padding: 0.5rem 1rem;
+}
+
+.md {
+  font-size: var(--text-base);
+  padding: 0.75rem 1.4rem;
+}
+
+.lg {
+  font-size: var(--text-lg);
+  padding: 0.95rem 1.8rem;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: yakssok-spin 0.7s linear infinite;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.loadingLabel {
+  opacity: 0.6;
+}
+
+@media (max-width: 520px) {
+  .lg {
+    font-size: var(--text-base);
+    padding: 0.85rem 1.4rem;
+  }
+}

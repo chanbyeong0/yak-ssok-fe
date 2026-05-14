@@ -1,0 +1,39 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  animation: yakssok-fade-up var(--dur-slow) var(--ease-out) both;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.serverError {
+  font-size: var(--text-sm);
+  color: var(--color-coral-deep);
+  background: rgba(216, 57, 47, 0.08);
+  border: 1px solid rgba(216, 57, 47, 0.2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.footnote {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-mute);
+  text-align: center;
+}
+
+.footnote a {
+  color: var(--color-accent-deep);
+  font-weight: 500;
+  margin-left: var(--space-1);
+}
+
+.footnote a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
